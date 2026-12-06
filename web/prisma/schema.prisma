@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lab {
+  id          Int             @id @default(autoincrement())
+  name        String
+  building    String
+  floor       String
+  roomNumber  String
+  capacity    Int
+  status      String          @default("Available")
+  description String          @db.Text
+  createdAt   DateTime        @default(now())
+
+  software    LabSoftware[]
+  bookings    LabBooking[]
+  reports     ProblemReport[]
+}
+
+model Software {
+  id      Int           @id @default(autoincrement())
+  name    String        @unique
+  version String
+
+  labs    LabSoftware[]
+}
+
+model LabSoftware {
+  id         Int      @id @default(autoincrement())
+  labId      Int
+  softwareId Int
+
+  lab        Lab      @relation(fields: [labId], references: [id], onDelete: Cascade)
+  software   Software @relation(fields: [softwareId], references: [id], onDelete: Cascade)
+
+  @@unique([labId, softwareId])
+}
+
+model LabBooking {
+  id          Int      @id @default(autoincrement())
+  labId       Int
+  studentName String
+  studentCode String
+  date        DateTime
+  startTime   String
+  endTime     String
+  status      String   @default("Pending")
+  createdAt   DateTime @default(now())
+
+  lab         Lab      @relation(fields: [labId], references: [id], onDelete: Cascade)
+}
+
+model ProblemReport {
+  id          Int      @id @default(autoincrement())
+  labId       Int
+  studentName String
+  equipment   String
+  description String   @db.Text
+  status      String   @default("Open")
+  createdAt   DateTime @default(now())
+
+  lab         Lab      @relation(fields: [labId], references: [id], onDelete: Cascade)
+}
