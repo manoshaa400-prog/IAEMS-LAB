@@ -10,7 +10,13 @@ export default function Navbar() {
         </Link>
         <nav className="flex flex-wrap items-center gap-4 text-sm font-semibold">
           <Link href="/labs" className="hover:text-blue-200 transition">Labs</Link>
-          <Link href="/labs/new" className="rounded-lg bg-white px-3 py-1.5 text-[#1B335B] hover:bg-blue-50 transition">
+          <Link href="/software" className="hover:text-blue-200 transition">Software Search</Link>
+          <Link href="/bookings" className="hover:text-blue-200 transition">Bookings</Link>
+          <Link href="/reports" className="hover:text-blue-200 transition">Reports</Link>
+          <Link
+            href="/labs/new"
+            className="rounded-lg bg-white px-3 py-1.5 text-[#1B335B] hover:bg-blue-50 transition"
+          >
             + Add Lab
           </Link>
         </nav>
