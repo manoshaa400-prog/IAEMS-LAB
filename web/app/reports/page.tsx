@@ -45,7 +45,7 @@ export default function ReportsPage() {
     setStudentName("");
     setEquipment("");
     setDescription("");
-    setMsg("Report submitted!");
+    setMsg("Report submitted successfully!");
     load();
   }
 
@@ -65,55 +65,69 @@ export default function ReportsPage() {
 
   return (
     <section className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-extrabold text-[#14213D]">Problem Reports</h1>
-        <p className="text-sm text-slate-600">Report faulty PCs or missing software and track admin resolution.</p>
+      <div className="rounded-2xl bg-gradient-to-br from-[#142544] via-[#1B335B] to-[#2B4C8C] p-6 text-white shadow-lg sm:p-8">
+        <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-100">
+          Maintenance & Support
+        </span>
+        <h1 className="mt-2 text-3xl font-black tracking-tight">Problem Reports</h1>
+        <p className="mt-1 text-sm text-blue-100/90">
+          Report faulty PCs, hardware issues, or missing software and track administrator resolution in real time.
+        </p>
       </div>
 
-      <form onSubmit={submitReport} className="rounded-xl border bg-white p-6 shadow-sm space-y-4 max-w-2xl">
-        <h2 className="text-lg font-bold text-[#14213D]">Report an Issue</h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <select value={labId} onChange={(e) => setLabId(e.target.value)} className="rounded-lg border px-3 py-2 text-sm bg-white">
-            <option value="">Select Lab...</option>
-            {labs.map((l) => (
-              <option key={l.id} value={l.id}>{l.name}</option>
-            ))}
-          </select>
-          <input placeholder="Your Name" value={studentName} onChange={(e) => setStudentName(e.target.value)} className="rounded-lg border px-3 py-2 text-sm" />
-          <input placeholder="PC / Software (e.g. PC-12)" value={equipment} onChange={(e) => setEquipment(e.target.value)} className="rounded-lg border px-3 py-2 text-sm" />
-        </div>
-        <textarea rows={3} placeholder="Describe the problem..." value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-lg border px-3 py-2 text-sm" />
-        {msg && <p className="text-sm font-bold text-[#1B335B]">{msg}</p>}
-        <button className="rounded-lg bg-[#1B335B] px-5 py-2 text-sm font-semibold text-white cursor-pointer">
-          Submit Report
-        </button>
-      </form>
-
-      <div className="space-y-3">
-        {reports.map((r) => (
-          <div key={r.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-white p-4 shadow-sm">
-            <div>
-              <p className="font-bold text-[#14213D]">
-                {r.lab?.name} · {r.equipment} <span className="text-xs font-normal text-slate-500">by {r.studentName}</span>
-              </p>
-              <p className="text-sm text-slate-600 mt-1">{r.description}</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <select
-                value={r.status}
-                onChange={(e) => updateStatus(r.id, e.target.value)}
-                className="rounded-lg border px-2.5 py-1 text-xs font-bold bg-slate-50"
-              >
-                <option value="Open">Open</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Resolved">Resolved</option>
-              </select>
-              <button onClick={() => remove(r.id)} className="rounded bg-red-600 px-2.5 py-1 text-xs font-semibold text-white cursor-pointer">
-                Delete
-              </button>
-            </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <form onSubmit={submitReport} className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="text-lg font-extrabold text-[#14213D]">🛠 Report an Issue</h2>
+          <div className="space-y-3">
+            <select value={labId} onChange={(e) => setLabId(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm">
+              <option value="">Select Lab...</option>
+              {labs.map((l) => (
+                <option key={l.id} value={l.id}>{l.name}</option>
+              ))}
+            </select>
+            <input placeholder="Your Name" value={studentName} onChange={(e) => setStudentName(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+            <input placeholder="PC / Software (e.g. PC-12)" value={equipment} onChange={(e) => setEquipment(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+            <textarea rows={3} placeholder="Describe the problem..." value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
           </div>
-        ))}
+          {msg && <p className="text-sm font-bold text-emerald-600">{msg}</p>}
+          <button className="w-full rounded-xl bg-[#1B335B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#142544] cursor-pointer">
+            Submit Report
+          </button>
+        </form>
+
+        <div className="space-y-3 lg:col-span-2">
+          <h2 className="text-lg font-extrabold text-[#14213D]">Reported Issues ({reports.length})</h2>
+          {reports.length === 0 && (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+              No problem reports yet.
+            </div>
+          )}
+          {reports.map((r) => (
+            <div key={r.id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div>
+                <p className="font-extrabold text-[#14213D]">
+                  {r.lab?.name} · <span className="text-blue-700">{r.equipment}</span>
+                  <span className="ml-2 text-xs font-medium text-slate-400">by {r.studentName}</span>
+                </p>
+                <p className="mt-1 text-sm text-slate-600">{r.description}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={r.status}
+                  onChange={(e) => updateStatus(r.id, e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold"
+                >
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+                <button onClick={() => remove(r.id)} className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700 cursor-pointer">
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
