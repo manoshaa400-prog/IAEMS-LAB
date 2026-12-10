@@ -1,29 +1,39 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 
-const ACTIVE_COLOR = "#1B335B";
-const INACTIVE_COLOR = "#8A94A6";
+const ACTIVE_COLOR = "#2563EB";
+const INACTIVE_COLOR = "#94A3B8";
 
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: "#142544" },
-        headerTintColor: "#fff",
-        headerTitleStyle: { fontWeight: "800" },
+        headerStyle: { backgroundColor: "#0B1736" },
+        headerTintColor: "#FFFFFF",
+        headerShadowVisible: false,
+        headerTitleStyle: { fontWeight: "800", fontSize: 17 },
         tabBarActiveTintColor: ACTIVE_COLOR,
         tabBarInactiveTintColor: INACTIVE_COLOR,
-        tabBarStyle: { height: 62, paddingBottom: 8, paddingTop: 6 },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: "700" },
+        tabBarStyle: {
+          backgroundColor: "#FFFFFF",
+          borderTopColor: "#E2E8F0",
+          borderTopWidth: 1,
+          height: 66,
+          paddingBottom: 10,
+          paddingTop: 6,
+          elevation: 8,
+        },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: "IAEMS LAB",
+          title: "IAEMS LAB · Command",
           tabBarLabel: "Labs",
           tabBarIcon: ({ focused, size }) => (
             <Ionicons
-              name="desktop-outline"
+              name={focused ? "desktop" : "desktop-outline"}
               size={size}
               color={focused ? ACTIVE_COLOR : INACTIVE_COLOR}
             />
@@ -33,11 +43,11 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="software"
         options={{
-          title: "Software Search",
+          title: "Software Finder",
           tabBarLabel: "Software",
           tabBarIcon: ({ focused, size }) => (
             <Ionicons
-              name="search-outline"
+              name={focused ? "search" : "search-outline"}
               size={size}
               color={focused ? ACTIVE_COLOR : INACTIVE_COLOR}
             />
@@ -47,11 +57,11 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="scan"
         options={{
-          title: "Scan Lab QR",
+          title: "Lab QR Scanner",
           tabBarLabel: "QR Scan",
           tabBarIcon: ({ focused, size }) => (
             <Ionicons
-              name="qr-code-outline"
+              name={focused ? "qr-code" : "qr-code-outline"}
               size={size}
               color={focused ? ACTIVE_COLOR : INACTIVE_COLOR}
             />
@@ -65,7 +75,7 @@ export default function TabsLayout() {
           tabBarLabel: "Bookings",
           tabBarIcon: ({ focused, size }) => (
             <Ionicons
-              name="calendar-outline"
+              name={focused ? "calendar" : "calendar-outline"}
               size={size}
               color={focused ? ACTIVE_COLOR : INACTIVE_COLOR}
             />
@@ -79,7 +89,7 @@ export default function TabsLayout() {
           tabBarLabel: "Reports",
           tabBarIcon: ({ focused, size }) => (
             <Ionicons
-              name="warning-outline"
+              name={focused ? "warning" : "warning-outline"}
               size={size}
               color={focused ? ACTIVE_COLOR : INACTIVE_COLOR}
             />
