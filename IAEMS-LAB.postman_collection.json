@@ -1,90 +1,191 @@
 {
   "info": {
     "_postman_id": "6ace28f2-49ef-455b-aee0-8135ee313549",
-    "name": "My Collection",
-    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "60712874",
-    "_collection_link": "https://go.postman.co/collection/60712874-6ace28f2-49ef-455b-aee0-8135ee313549?source=collection_link"
+    "name": "IAEMS LAB API — Team 4M (T03)",
+    "description": "Full CRUD & Extra Features Postman Collection for IAEMS LAB (MMI 1421 & MMI 1424) hosted on Vercel.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "Get data",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});"
-            ]
-          }
-        }
-      ],
+      "name": "1. Get All Labs",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:3000/api/labs",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "labs"
-          ]
-        },
-        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
-      },
-      "response": []
+          "raw": "https://iaems-lab.vercel.app/api/labs",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "labs"]
+        }
+      }
     },
     {
-      "name": "Post data",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ]
-          }
+      "name": "2. Get Single Lab by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/labs/1",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "labs", "1"]
         }
-      ],
+      }
+    },
+    {
+      "name": "3. Create Lab (Valid 201)",
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Lab 2 - Software Lab\",\n  \"building\": \"Engineering Wing\",\n  \"floor\": \"3rd Floor\",\n  \"roomNumber\": \"305\",\n  \"capacity\": 40,\n  \"status\": \"Available\",\n  \"description\": \"Programming and simulation lab with MATLAB, Python, Android Studio, and VS Code.\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
+          "raw": "{\n  \"name\": \"Lab 6 - AI & Data Lab\",\n  \"building\": \"Engineering Wing\",\n  \"floor\": \"2nd Floor\",\n  \"roomNumber\": \"210\",\n  \"capacity\": 35,\n  \"status\": \"Available\",\n  \"description\": \"Data science and machine learning lab with Python, Jupyter, and TensorFlow.\"\n}",
+          "options": { "raw": { "language": "json" } }
         },
         "url": {
-          "raw": "http://localhost:3000/api/labs",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "labs"
-          ]
+          "raw": "https://iaems-lab.vercel.app/api/labs",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "labs"]
+        }
+      }
+    },
+    {
+      "name": "4. Create Lab (Invalid 400 Test)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\"\n}",
+          "options": { "raw": { "language": "json" } }
         },
-        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-      },
-      "response": []
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/labs",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "labs"]
+        }
+      }
+    },
+    {
+      "name": "5. Update Lab (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Lab 3\",\n  \"building\": \"IAEMS Main Building\",\n  \"floor\": \"2nd Floor\",\n  \"roomNumber\": \"203\",\n  \"capacity\": 50,\n  \"status\": \"Available\",\n  \"description\": \"50 high-spec HP workstations with programming IDEs, 3D software, and Adobe Creative Cloud.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/labs/1",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "labs", "1"]
+        }
+      }
+    },
+    {
+      "name": "6. Delete Lab (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/labs/99",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "labs", "99"]
+        }
+      }
+    },
+    {
+      "name": "7. Search Installed Software",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/software/search?q=MATLAB",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "software", "search"],
+          "query": [
+            { "key": "q", "value": "MATLAB" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. List Lab Bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/bookings",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "bookings"]
+        }
+      }
+    },
+    {
+      "name": "9. Create Lab Booking (Conflict Guard 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"labId\": 1,\n  \"studentName\": \"Menntullah Fares\",\n  \"studentCode\": \"2310039\",\n  \"date\": \"2026-12-17\",\n  \"startTime\": \"14:00\",\n  \"endTime\": \"16:00\",\n  \"purpose\": \"Exhibition Live Demo\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/bookings",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "bookings"]
+        }
+      }
+    },
+    {
+      "name": "10. List Problem Reports",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/reports",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "reports"]
+        }
+      }
+    },
+    {
+      "name": "11. Create Problem Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"labId\": 1,\n  \"studentName\": \"Marem Said\",\n  \"equipment\": \"PC-12\",\n  \"description\": \"Needs MATLAB license activation check.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "https://iaems-lab.vercel.app/api/reports",
+          "protocol": "https",
+          "host": ["iaems-lab", "vercel", "app"],
+          "path": ["api", "reports"]
+        }
+      }
     }
   ]
 }
